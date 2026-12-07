@@ -42,6 +42,7 @@ pub(crate) mod google;
 pub(crate) mod llama_cpp;
 pub(crate) mod local;
 pub(crate) mod managed_auth;
+pub(crate) mod nvidia;
 pub(crate) mod oauth_loopback;
 pub(crate) mod ollama;
 pub(crate) mod openai;

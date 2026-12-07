@@ -2768,7 +2768,7 @@ mod tests {
         );
         let mut providers = HashMap::new();
         providers.insert(
-            "nvidia".into(),
+            "nvidia-catalog-test".into(),
             CatalogProvider {
                 name: "NVIDIA".into(),
                 env: vec!["MAKI_TEST_NVIDIA_KEY_LOOKUP".into()],
@@ -2782,9 +2782,11 @@ mod tests {
         let data = CatalogData::from_index(providers, &state_dir);
         unsafe { std::env::remove_var("MAKI_TEST_NVIDIA_KEY_LOOKUP") };
 
-        // Entry is stored as ("nvidia", "openai/gpt-oss-120b")
-        let (_meta, provider_data) = data.lookup("nvidia", "openai/gpt-oss-120b").unwrap();
-        assert_eq!(provider_data.slug, "nvidia");
+        // Entry is stored as ("nvidia-catalog-test", "openai/gpt-oss-120b")
+        let (_meta, provider_data) = data
+            .lookup("nvidia-catalog-test", "openai/gpt-oss-120b")
+            .unwrap();
+        assert_eq!(provider_data.slug, "nvidia-catalog-test");
     }
 
     #[test]
@@ -2792,7 +2794,7 @@ mod tests {
         let (_tmp, state_dir) = temp_state_dir();
         // Simulates the stream_message pattern:
         // lookup key = "{sub_provider}/{model.id}"
-        // e.g. "nvidia/openai/gpt-oss-120b"
+        // e.g. "nvidia-catalog-test/openai/gpt-oss-120b"
         let mut models = HashMap::new();
         models.insert(
             "openai/gpt-oss-120b".into(),
@@ -2810,7 +2812,7 @@ mod tests {
         );
         let mut providers = HashMap::new();
         providers.insert(
-            "nvidia".into(),
+            "nvidia-catalog-test".into(),
             CatalogProvider {
                 name: "NVIDIA".into(),
                 env: vec!["MAKI_TEST_NVIDIA_DIRECT".into()],
@@ -2826,10 +2828,12 @@ mod tests {
 
         // The lookup key constructed by stream_message:
         // format!("{}/{}", sub_provider, model.id)
-        // = "nvidia/openai/gpt-oss-120b"
-        let _key = format!("{}/{}", "nvidia", "openai/gpt-oss-120b");
-        let (_meta, provider_data) = data.lookup("nvidia", "openai/gpt-oss-120b").unwrap();
-        assert_eq!(provider_data.slug, "nvidia");
+        // = "nvidia-catalog-test/openai/gpt-oss-120b"
+        let _key = format!("{}/{}", "nvidia-catalog-test", "openai/gpt-oss-120b");
+        let (_meta, provider_data) = data
+            .lookup("nvidia-catalog-test", "openai/gpt-oss-120b")
+            .unwrap();
+        assert_eq!(provider_data.slug, "nvidia-catalog-test");
     }
 
     #[test]

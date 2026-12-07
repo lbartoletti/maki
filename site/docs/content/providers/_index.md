@@ -137,6 +137,29 @@ Defaults: gpt-5.6-luna (weak), gpt-5.6-terra (medium), gpt-5.6-sol (strong)
 
 With ChatGPT OAuth the model list comes from the Codex backend's `/models` endpoint. A model your plan gains shows up without a Maki update, with the context window and reasoning levels the backend reports. When that request fails, the picker falls back to the table above. A model missing from the list still works if you type its id into `/model` or pass it to `--model`.
 
+### NVIDIA NIM
+
+- **Env var**: `NVIDIA_API_KEY`
+- **API**: `https://integrate.api.nvidia.com/v1`
+- **Features**: NVIDIA NIM OpenAI-compatible API with reasoning effort support
+
+| Tier | Models | Pricing (in/out per 1M tokens) | Context |
+|------|--------|-------------------------------|---------|
+| Weak | **meta/llama-3.1-8b-instruct** (default) | unknown | 131K ctx / 16K out |
+| Medium | **meta/llama-3.3-70b-instruct** (default) | unknown | 131K ctx / 16K out |
+| Strong | **moonshotai/kimi-k3.1-pro** (default) | unknown | 131K ctx / 16K out |
+
+Defaults: moonshotai/kimi-k3.1-pro (strong), meta/llama-3.3-70b-instruct (medium), meta/llama-3.1-8b-instruct (weak)
+
+Set `NVIDIA_API_KEY` or add the key to `providers.toml`:
+
+```toml
+[nvidia]
+api_key = "YOUR_NVIDIA_API_KEY"
+```
+
+The default model is `moonshotai/kimi-k3.1-pro`. Override the endpoint with `NVIDIA_BASE_URL` or `base_url` in `providers.toml` when using a compatible NIM gateway.
+
 ### Google
 
 - **Env var**: `GEMINI_API_KEY`
@@ -658,7 +681,7 @@ Set exactly one of the two. `codec` picks the wire format the API speaks:
 | `anthropic` | Anthropic messages |
 | `google` | Gemini `generateContent` |
 
-`base` borrows a built-in provider's whole adapter, quirks included, such as Ollama's thinking field or Copilot's endpoint routing. Use it when porting a provider script that set `base`, or when no codec fits. A base changes whenever that provider does, so prefer a codec. Valid values: `anthropic`, `openai`, `google`, `copilot`, `ollama`, `llama-cpp`, `zai`, `opencode`, `xai`, `aperture`.
+`base` borrows a built-in provider's whole adapter, quirks included, such as Ollama's thinking field or Copilot's endpoint routing. Use it when porting a provider script that set `base`, or when no codec fits. A base changes whenever that provider does, so prefer a codec. Valid values: `anthropic`, `openai`, `nvidia`, `google`, `copilot`, `ollama`, `llama-cpp`, `zai`, `opencode`, `xai`, `aperture`.
 
 Without a `list_models` hook, the provider lists what its codec or base lists, such as `GET /models` for `codec = "openai"`. A `base` also lends its model rows, so a model your `models` table leaves out keeps the base's price, limits and tier.
 

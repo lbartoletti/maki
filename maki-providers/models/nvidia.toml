@@ -1,0 +1,29 @@
+# Curated NVIDIA NIM models. The live `/models` endpoint may expose more.
+slug = "nvidia"
+
+[[model]]
+prefixes = ["moonshotai/kimi-k3.1-pro"]
+tier = "strong"
+family = "gpt"
+vision = true
+default = true
+max_output_tokens = 16384
+context_window = 131072
+
+[[model]]
+prefixes = ["meta/llama-3.3-70b-instruct"]
+tier = "medium"
+family = "gpt"
+vision = false
+default = true
+max_output_tokens = 16384
+context_window = 131072
+
+[[model]]
+prefixes = ["meta/llama-3.1-8b-instruct"]
+tier = "weak"
+family = "gpt"
+vision = false
+default = true
+max_output_tokens = 16384
+context_window = 131072

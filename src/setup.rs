@@ -32,6 +32,7 @@ const DEFAULT_LOG_LEVEL: LevelFilter = LevelFilter::INFO;
 const PROVIDER_PRIORITY: &[&str] = &[
     "anthropic",
     "openai",
+    "nvidia",
     "xai",
     "copilot",
     "zai",

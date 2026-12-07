@@ -9,8 +9,8 @@ use crate::model::{Model, ModelEntry, ModelFamily, ModelTier};
 use crate::pricing::PricingSchedule;
 use crate::provider::Provider;
 use crate::providers::{
-    ResolvedAuth, Timeouts, anthropic, aperture, copilot, custom, google, llama_cpp, ollama,
-    openai, opencode, plugin, xai, zai,
+    ResolvedAuth, Timeouts, anthropic, aperture, copilot, custom, google, llama_cpp, nvidia,
+    ollama, openai, opencode, plugin, xai, zai,
 };
 use crate::types::{ThinkingConfig, ThinkingFallback};
 
@@ -22,6 +22,7 @@ use crate::types::{ThinkingConfig, ThinkingFallback};
 pub const BASES: &[&str] = &[
     anthropic::SPEC.slug,
     openai::SPEC.slug,
+    nvidia::SPEC.slug,
     google::SPEC.slug,
     copilot::SPEC.slug,
     ollama::SPEC.slug,
@@ -230,6 +231,7 @@ impl ProviderSpec {
 const BUILTINS: &[ProviderSpec] = &[
     anthropic::SPEC,
     openai::SPEC,
+    nvidia::SPEC,
     google::SPEC,
     copilot::SPEC,
     ollama::SPEC,
